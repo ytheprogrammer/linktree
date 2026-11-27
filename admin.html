@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Painel | Linka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main id="admin-app" class="admin-shell">
+    <section class="login-card">
+      <div class="admin-logo">L</div>
+      <span class="kicker">LINKA • ADMIN</span>
+      <h1>Acesso restrito</h1>
+      <p>Entre com a senha administrativa para gerenciar os achadinhos do Para Casa.</p>
+      <form id="login-form">
+        <label for="admin-password">Senha secreta</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required placeholder="Digite sua senha">
+        <button class="btn primary" type="submit">Entrar no painel <span>→</span></button>
+        <p id="login-message" class="message" role="status"></p>
+      </form>
+      <a class="back-link" href="/?p=paracasa">← Ver página pública</a>
+    </section>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
