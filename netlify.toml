@@ -1,5 +1,21 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/paracasa.ach"
+  to = "/?p=paracasa"
+  status = 200
 
 [[redirects]]
   from = "/*"
