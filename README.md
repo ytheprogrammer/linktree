@@ -1,29 +1,22 @@
-# Linka — Linktrees personalizadas
+# Linka — páginas de links e vitrine de afiliados
 
-Sistema inicial de páginas de links para vender como serviço.
+Projeto estático com páginas personalizadas, tema claro/escuro, animações e catálogo de produtos afiliados.
 
-## Modelo comercial
-- Produção e ativação: **R$ 50,00** por página.
-- Manutenção: **R$ 10,00/mês** por cliente.
+## Para Casa | Achadinhos
+- Página pública: `/paracasa.ach` ou `/?p=paracasa`
+- Painel de produtos: `/admin`
+- Produtos são adicionados um por vez no painel; cada um recebe nome, preço, categoria, descrição, imagem e link de afiliado.
 
-## Cadastrar cliente
-1. Abra `profiles.js`.
-2. Duplique o perfil `demo` e escolha uma chave única, como `loja-exemplo`.
-3. Edite nome, descrição, foto (URL pública), cores, links, redes sociais e rodapé.
-4. Publique o site. A página abre em `https://seu-dominio.com/?p=loja-exemplo`.
+## Configurar a senha secreta do painel no Netlify
+1. Abra o projeto **lynk3** no Netlify.
+2. Vá em **Project configuration → Environment variables**.
+3. Crie `ADMIN_PASSWORD` com uma senha forte, marque como **secret** e habilite o escopo **Functions** (contexto Production).
+4. Faça um novo deploy para a variável ficar disponível na função.
 
-Cada perfil aceita `name`, `description`, `avatar`, `initials`, `accent`, `background`, `textColor`, `links`, `socials` e `footer`. Links usam `label`, `url`, `note` e `icon`.
+A senha não fica no frontend nem no repositório. A função `/api/catalog` compara a senha no servidor e emite um token de sessão assinado com validade de 8 horas. A gravação dos produtos usa Netlify Blobs. O endpoint público GET retorna apenas os produtos publicados.
 
-## Deploy no Netlify
-Este projeto é estático. Importe o repositório no Netlify e use `.` como diretório de publicação. O arquivo `netlify.toml` já contém uma regra SPA simples.
+## Adicionar perfil de cliente
+Edite `profiles.js` e duplique um objeto dentro de `profiles`, usando uma chave única. Cada perfil tem nome, descrição, links, redes sociais e cor de destaque. Não coloque segredos nesse arquivo: ele é público.
 
-## Stack
-HTML, CSS e JavaScript ES Modules. Sem backend ou banco de dados nesta primeira versão.
-
-## Importante
-Os perfis ficam no arquivo público `profiles.js`. Não coloque senhas ou dados privados nele. Esta versão não tem painel administrativo nem cadastro automático: para adicionar um cliente, edite o arquivo e publique novamente.
-
-## Próximas etapas
-- Painel admin protegido e cadastro por formulário.
-- URLs amigáveis `/cliente`.
-- Banco de dados, upload de imagens e cobrança recorrente.
+## Tecnologias
+HTML, CSS, JavaScript ES Modules, Netlify Functions e Netlify Blobs.
