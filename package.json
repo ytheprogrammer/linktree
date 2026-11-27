@@ -1,0 +1,10 @@
+{
+  "name": "linka-linktree",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Link pages and affiliate product showcase",
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0"
+  }
+}
