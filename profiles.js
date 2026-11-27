@@ -18,7 +18,7 @@ export const profiles = {
     description: "🏡 Achadinhos para deixar sua casa incrível ✨ Decoração, organização e utilidades 🛍️ Produtos que valem a pena 👇",
     initials: "PC", avatarMark: "tiles", accent: "#d8a96b", background: "#f8f5ef", textColor: "#26251f",
     links: [
-      { label: "Minha seleção de afiliados", url: "#products", note: "Achadinhos para casa escolhidos a dedo", icon: "🛍️" },
+      { label: "Minha loja de afiliados", url: "#products", note: "Todos os produtos que recomendo", icon: "🛍️" },
       { label: "Instagram", url: "https://www.instagram.com/paracasa.ach/", note: "Novidades, inspirações e ofertas", icon: "◎" }
     ],
     socials: [{ label: "Instagram", url: "https://www.instagram.com/paracasa.ach/" }],
