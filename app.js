@@ -2,7 +2,7 @@ import { profiles } from "./profiles.js";
 const app=document.querySelector("#app");
 const query=new URLSearchParams(location.search);
 const pathSlug=decodeURIComponent(location.pathname.split("/").filter(Boolean).pop()||"");
-const slug=query.get("p")||(pathSlug&&pathSlug!=="index.html"?pathSlug:"paracasa");
+const slug=query.get("p")||(pathSlug&&pathSlug!=="index.html"?pathSlug:"paracasa.ach");
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'":"&#39;"}[c]));
 const ICONS=new Set(["house","shopping-bag","shopping-cart","store","package","tag","ticket","heart","star","sparkles","instagram","youtube","music-2","message-circle","send","mail","phone","globe","map-pin","link","calendar","clock","truck","gift","camera","external-link","arrow-up-right","badge-percent","credit-card","headphones","book-open","coffee","shirt","lamp","sofa","chef-hat","leaf","check-circle","play-circle","file-text","users","handshake"]);
 const icon=name=>ICONS.has(name)?name:"external-link";
