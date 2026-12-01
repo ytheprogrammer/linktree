@@ -12,7 +12,7 @@ O painel cria, duplica, edita e exclui páginas. Para cada Linktree é possível
 
 Os botões podem ser criados a partir de modelos rápidos (loja, WhatsApp, Instagram, TikTok, YouTube, ofertas, cupons, marketplaces, e-mail, site, localização e agendamento) ou manualmente. Cada botão aceita rótulo, URL, descrição, ícone Lucide, estilo e estado ativo/inativo. O seletor de ícones usa uma única família visual, com busca.
 
-O editor também inclui cadastro individual de produtos por página, com nome, preço, categoria, imagem, descrição e link de afiliado.
+O editor também inclui cadastro individual de produtos por página, com nome, preço, categoria, imagem, descrição e link de afiliado. As fotos de perfil e de produtos podem ser enviadas do computador diretamente ao Cloudinary pelo painel.
 
 ## Segurança
 - A senha administrativa fica em `ADMIN_PASSWORD` no Netlify, marcada como secreta e com escopo Functions.
@@ -23,6 +23,13 @@ O editor também inclui cadastro individual de produtos por página, com nome, p
 
 ## Endereços
 Páginas públicas usam o slug configurado no painel, por exemplo `/paracasa.ach`. Rotas de uma palavra são reescritas para o aplicativo. O slug aceita letras, números, pontos e hífens.
+
+## Integração Cloudinary
+- Cloud name usado pela integração: `dmnvr0trp`.
+- Crie `CLOUDINARY_API_KEY` e `CLOUDINARY_API_SECRET` nas variáveis de ambiente do Netlify, com escopo **Functions** e contexto **Production**; ambas devem ser marcadas como secretas.
+- `CLOUDINARY_API_SECRET` nunca é enviado ao navegador. O upload passa por `/api/upload`, que exige uma sessão administrativa válida.
+- Os arquivos aceitos são JPG, PNG, WEBP e AVIF, com limite de 4 MB. São organizados em `linka/<slug>/avatar` e `linka/<slug>/products`.
+- O `CLOUDINARY_CLOUD_NAME` é opcional no Netlify porque o nome da nuvem atual está configurado como fallback no endpoint. Caso mude de nuvem, crie essa variável também.
 
 ## Desenvolvimento
 O projeto é estático e usa HTML, CSS e JavaScript ES Modules. O backend usa Netlify Functions e `@netlify/blobs`. O deploy é feito pela integração GitHub → Netlify na branch `main`.
