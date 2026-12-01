@@ -9,7 +9,8 @@ const validUrl = value => {
   try { const url = new URL(value); return ["http:","https:","mailto:","tel:"].includes(url.protocol) ? url.href : ""; }
   catch { return ""; }
 };
-const validWebUrl = value => { const url=validUrl(value); return url && /^https?:\\/\\//i.test(url) ? url : ""; };\nconst text = (value, max=160) => String(value ?? "").trim().slice(0,max);
+const validWebUrl = value => { const url=validUrl(value); if(!url) return ""; return ["http:","https:"].includes(new URL(url).protocol) ? url : ""; };
+const text = (value, max=160) => String(value ?? "").trim().slice(0,max);
 function equalSecret(candidate, secret) {
   const a = Buffer.from(String(candidate || ""));
   const b = Buffer.from(String(secret || ""));
@@ -34,12 +35,12 @@ function cleanLinks(input) {
   return input.map((item,i) => {
     const url = text(item?.url, 1000);
     const clean = url.startsWith("#") && /^#[a-z0-9_-]+$/i.test(url) ? url : validUrl(url);
-    if (!text(item?.label,80) || !clean) throw new Error("Cada botão precisa de título e URL http/https válida (ou âncora interna).");
+    if (!text(item?.label,80) || !clean) throw new Error("Cada botão precisa de título e URL válida (http, https, mailto, tel ou âncora interna).");
     return { id: text(item.id,80) || "link-"+i, label:text(item.label,80), url:clean, note:text(item.note,120), icon:ICONS.has(item.icon)?item.icon:"external-link", style:["standard","featured","outline","soft"].includes(item.style)?item.style:"standard", enabled:item.enabled!==false };
   });
 }
 function cleanProfile(slug, item) {
-  if (!/^(?!.*\\.\\.)(?!.*[.-]$)[a-z0-9][a-z0-9.-]{1,48}$/.test(slug)) throw new Error("Endereço de página inválido.");
+  if (!/^[a-z0-9][a-z0-9.-]{1,48}$/.test(slug) || slug.includes("..") || /[.-]$/.test(slug)) throw new Error("Endereço de página inválido.");
   const links=cleanLinks(item.links || []);
   const socials=(Array.isArray(item.socials)?item.socials:[]).slice(0,12).map(s=>({label:text(s.label,40),url:validUrl(s.url),icon:ICONS.has(s.icon)?s.icon:"external-link"})).filter(s=>s.label&&s.url);
   return {
