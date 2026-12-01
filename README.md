@@ -40,3 +40,4 @@ O projeto é estático e usa HTML, CSS e JavaScript ES Modules. O backend usa Ne
 3. Ajuste a identidade e adicione botões prontos; escolha os ícones no seletor Lucide.
 4. Para cadastrar achadinhos, use a seção **Catálogo de produtos**.
 5. Clique em **Salvar alterações** e depois em **Visualizar**.
+\n\n## Identidade visual por página\nCada Linktree pode ter cor de destaque própria e fundo configurável: cor sólida ou degradê de duas cores, com direção horizontal, vertical ou diagonal. As opções são editadas na seção **Informações da página** e salvas junto com o perfil. O cabeçalho público não exibe a marca Linka; permanece apenas o controle de tema.\n
