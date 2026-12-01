@@ -67,7 +67,7 @@ async function readData() {
   const profiles={...defaultProfiles,...(saved?.profiles||{})};
   const legacy=await store.get("paracasa-catalog",{type:"json",consistency:"strong"});
   const productsByProfile={...(saved?.productsByProfile||{})};
-  if(!productsByProfile.paracasa && Array.isArray(legacy?.products)) productsByProfile.paracasa=legacy.products;
+  if(!productsByProfile["paracasa.ach"] && Array.isArray(legacy?.products)) productsByProfile["paracasa.ach"]=legacy.products;
   return {profiles,productsByProfile};
 }
 export default async (request) => {
