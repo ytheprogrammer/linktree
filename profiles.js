@@ -12,7 +12,7 @@ export const profiles = {
     socials: [{label:"Instagram",url:"https://instagram.com",icon:"camera"}],
     products:[], footer:"Feito com carinho"
   },
-  paracasa: {
+  "paracasa.ach": {
     name: "Para Casa | Achadinhos", username: "@paracasa.ach",
     description: "🏡 Achadinhos para deixar sua casa incrível. Decoração, organização e utilidades. Produtos que valem a pena!",
     initials: "PC", avatarMark: "tiles", accent: "#d8a96b", theme: "light",
