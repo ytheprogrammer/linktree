@@ -133,8 +133,20 @@ function createProductCard(product, index) {
 }
 
 function render(profile, products) {
-  document.title = (profile.name || "Linka") + " | Linka";
-  document.documentElement.style.setProperty("--accent", profile.accent || "#d8a96b");
+  document.title = profile.name || "Minha página";
+  const root = document.documentElement;
+  root.style.setProperty("--accent", profile.accent || "#d8a96b");
+  const validColor = value => /^#[0-9a-f]{6}$/i.test(value || "");
+  const background1 = validColor(profile.background) ? profile.background : "";
+  const background2 = validColor(profile.background2) ? profile.background2 : "";
+  const angle = ["90deg","135deg","180deg","225deg","270deg"].includes(profile.gradientAngle) ? profile.gradientAngle : "135deg";
+  if (profile.backgroundMode === "gradient" && background1 && background2) {
+    root.style.setProperty("--page-bg", `linear-gradient(${angle}, ${background1} 0%, ${background2} 100%)`);
+  } else if (background1) {
+    root.style.setProperty("--page-bg", background1);
+  } else {
+    root.style.removeProperty("--page-bg");
+  }
 
   let savedTheme = "";
   try { savedTheme = localStorage.getItem("linka-theme") || ""; } catch (_) {}
@@ -144,10 +156,6 @@ function render(profile, products) {
   app.replaceChildren();
   const shell = make("div", "site-shell");
   const topbar = make("div", "topbar");
-  const wordmark = make("a", "wordmark");
-  wordmark.href = "/";
-  wordmark.setAttribute("aria-label", "Linka");
-  wordmark.append(make("span", "wordmark-symbol", "L"), make("span", "", "linka"));
   const themeButton = make("button", "theme-toggle");
   themeButton.id = "theme-toggle";
   themeButton.type = "button";
@@ -155,7 +163,7 @@ function render(profile, products) {
   themeButton.addEventListener("click", function () {
     applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   });
-  topbar.append(wordmark, themeButton);
+  topbar.append(themeButton);
 
   const section = make("section", "profile");
   const glow = make("div", "profile-glow");
@@ -235,10 +243,6 @@ function render(profile, products) {
 
   const footer = make("footer", "profile-footer");
   footer.append(make("span", "", profile.footer || "Feito com carinho"));
-  footer.append(make("span", "footer-divider", "•"));
-  const signature = make("a", "signature", "feito no Linka");
-  signature.href = "/";
-  footer.append(signature);
   section.append(footer);
 
   shell.append(topbar, section);
