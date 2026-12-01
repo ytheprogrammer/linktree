@@ -1,22 +1,35 @@
-# Linka — páginas de links e vitrine de afiliados
+# Linka — construtor de Linktrees
 
-Projeto estático com páginas personalizadas, tema claro/escuro, animações e catálogo de produtos afiliados.
+Sistema de páginas de links personalizadas com editor administrativo, botões prontos, biblioteca Lucide, temas claro/escuro e catálogo de produtos afiliados.
 
-## Para Casa | Achadinhos
-- Página pública: `/paracasa.ach` ou `/?p=paracasa`
-- Painel de produtos: `/admin`
-- Produtos são adicionados um por vez no painel; cada um recebe nome, preço, categoria, descrição, imagem e link de afiliado.
+## Acessos
+- Vitrine Para Casa: https://lynk3.netlify.app/paracasa.ach
+- Painel administrativo: https://lynk3.netlify.app/admin
+- API pública de perfil e produtos: `/api/catalog?slug=paracasa.ach`
 
-## Configurar a senha secreta do painel no Netlify
-1. Abra o projeto **lynk3** no Netlify.
-2. Vá em **Project configuration → Environment variables**.
-3. Crie `ADMIN_PASSWORD` com uma senha forte, marque como **secret** e habilite o escopo **Functions** (contexto Production).
-4. Faça um novo deploy para a variável ficar disponível na função.
+## Painel
+O painel cria, duplica, edita e exclui páginas. Para cada Linktree é possível configurar nome, usuário, biografia, foto, iniciais, cor de destaque, tema inicial, rodapé e botões.
 
-A senha não fica no frontend nem no repositório. A função `/api/catalog` compara a senha no servidor e emite um token de sessão assinado com validade de 8 horas. A gravação dos produtos usa Netlify Blobs. O endpoint público GET retorna apenas os produtos publicados.
+Os botões podem ser criados a partir de modelos rápidos (loja, WhatsApp, Instagram, TikTok, YouTube, ofertas, cupons, marketplaces, e-mail, site, localização e agendamento) ou manualmente. Cada botão aceita rótulo, URL, descrição, ícone Lucide, estilo e estado ativo/inativo. O seletor de ícones usa uma única família visual, com busca.
 
-## Adicionar perfil de cliente
-Edite `profiles.js` e duplique um objeto dentro de `profiles`, usando uma chave única. Cada perfil tem nome, descrição, links, redes sociais e cor de destaque. Não coloque segredos nesse arquivo: ele é público.
+O editor também inclui cadastro individual de produtos por página, com nome, preço, categoria, imagem, descrição e link de afiliado.
 
-## Tecnologias
-HTML, CSS, JavaScript ES Modules, Netlify Functions e Netlify Blobs.
+## Segurança
+- A senha administrativa fica em `ADMIN_PASSWORD` no Netlify, marcada como secreta e com escopo Functions.
+- O endpoint compara a senha no servidor, emite token HMAC com validade de 8 horas e exige esse token para carregar e salvar configurações.
+- Os dados de páginas e produtos são persistidos no Netlify Blobs.
+- O endpoint público GET expõe somente os dados públicos da página solicitada.
+- Não coloque segredos em `profiles.js`, que é entregue ao navegador como modelo inicial.
+
+## Endereços
+Páginas públicas usam o slug configurado no painel, por exemplo `/paracasa.ach`. Rotas de uma palavra são reescritas para o aplicativo. O slug aceita letras, números, pontos e hífens.
+
+## Desenvolvimento
+O projeto é estático e usa HTML, CSS e JavaScript ES Modules. O backend usa Netlify Functions e `@netlify/blobs`. O deploy é feito pela integração GitHub → Netlify na branch `main`.
+
+## Primeiros passos
+1. Abra `/admin` e entre com a senha secreta configurada no Netlify.
+2. Selecione a página Para Casa ou clique em **Nova página**.
+3. Ajuste a identidade e adicione botões prontos; escolha os ícones no seletor Lucide.
+4. Para cadastrar achadinhos, use a seção **Catálogo de produtos**.
+5. Clique em **Salvar alterações** e depois em **Visualizar**.
