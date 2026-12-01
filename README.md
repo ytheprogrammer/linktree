@@ -12,7 +12,7 @@ O painel cria, duplica, edita e exclui páginas. Para cada Linktree é possível
 
 Os botões podem ser criados a partir de modelos rápidos (loja, WhatsApp, Instagram, TikTok, YouTube, ofertas, cupons, marketplaces, e-mail, site, localização e agendamento) ou manualmente. Cada botão aceita rótulo, URL, descrição, ícone Lucide, estilo e estado ativo/inativo. O seletor de ícones usa uma única família visual, com busca.
 
-O editor também inclui cadastro individual de produtos por página, com nome, preço, categoria, imagem, descrição e link de afiliado. As fotos de perfil e de produtos podem ser enviadas do computador diretamente ao Cloudinary pelo painel.
+O editor também inclui cadastro individual de produtos por página, com nome, preço, categoria, imagem, descrição e link de afiliado. A opção **Exibir catálogo na página pública** permite adicionar ou retirar a seção de produtos de cada Linktree sem apagar os itens cadastrados. As fotos de perfil e de produtos podem ser enviadas do computador diretamente ao Cloudinary pelo painel.
 
 ## Segurança
 - A senha administrativa fica em `ADMIN_PASSWORD` no Netlify, marcada como secreta e com escopo Functions.
