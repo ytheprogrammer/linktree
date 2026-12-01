@@ -39,7 +39,7 @@ function cleanLinks(input) {
   });
 }
 function cleanProfile(slug, item) {
-  if (!/^[a-z0-9][a-z0-9-]{1,48}$/.test(slug)) throw new Error("Endereço de página inválido.");
+  if (!/^(?!.*\\.\\.)(?!.*[.-]$)[a-z0-9][a-z0-9.-]{1,48}$/.test(slug)) throw new Error("Endereço de página inválido.");
   const links=cleanLinks(item.links || []);
   const socials=(Array.isArray(item.socials)?item.socials:[]).slice(0,12).map(s=>({label:text(s.label,40),url:validUrl(s.url),icon:ICONS.has(s.icon)?s.icon:"external-link"})).filter(s=>s.label&&s.url);
   return {
