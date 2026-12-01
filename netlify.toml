@@ -26,3 +26,9 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Evita que o navegador mantenha versões antigas do HTML/JS após uma atualização.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
