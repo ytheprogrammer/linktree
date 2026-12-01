@@ -185,14 +185,14 @@ function render(profile, products) {
 
   const links = make("nav", "links");
   links.setAttribute("aria-label", "Links principais");
-  (Array.isArray(profile.links) ? profile.links : []).filter(item => item.enabled !== false).forEach((item, index) => {
+  (Array.isArray(profile.links) ? profile.links : []).filter(item => item.enabled !== false && (profile.showProducts !== false || item.url !== "#products")).forEach((item, index) => {
     const card = createLinkCard(item, index);
     if (card) links.append(card);
   });
 
   section.append(glow, header, links);
 
-  if (products.length) {
+  if (profile.showProducts !== false && products.length) {
     const productSection = make("section", "products-section");
     productSection.id = "products";
     const heading = make("div", "section-heading reveal");
@@ -207,7 +207,7 @@ function render(profile, products) {
     productSection.append(heading, grid);
     productSection.append(make("p", "affiliate-note", "Alguns links são afiliados. Posso receber uma comissão pela compra, sem custo adicional para você."));
     section.append(productSection);
-  } else {
+  } else if (profile.showProducts !== false) {
     const empty = make("section", "empty-products reveal");
     empty.id = "products";
     addIcon(empty, "sparkles");
