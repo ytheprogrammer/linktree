@@ -6,10 +6,10 @@ const store = getStore({ name: "linka-products", consistency: "strong" });
 const json = (data, status=200) => Response.json(data, { status, headers: { "cache-control": "no-store" } });
 const validUrl = value => {
   if (typeof value !== "string" || !value.trim()) return "";
-  try { const url = new URL(value); return ["http:","https:"].includes(url.protocol) ? url.href : ""; }
+  try { const url = new URL(value); return ["http:","https:","mailto:","tel:"].includes(url.protocol) ? url.href : ""; }
   catch { return ""; }
 };
-const text = (value, max=160) => String(value ?? "").trim().slice(0,max);
+const validWebUrl = value => { const url=validUrl(value); return url && /^https?:\\/\\//i.test(url) ? url : ""; };\nconst text = (value, max=160) => String(value ?? "").trim().slice(0,max);
 function equalSecret(candidate, secret) {
   const a = Buffer.from(String(candidate || ""));
   const b = Buffer.from(String(secret || ""));
@@ -44,7 +44,7 @@ function cleanProfile(slug, item) {
   const socials=(Array.isArray(item.socials)?item.socials:[]).slice(0,12).map(s=>({label:text(s.label,40),url:validUrl(s.url),icon:ICONS.has(s.icon)?s.icon:"external-link"})).filter(s=>s.label&&s.url);
   return {
     name:text(item.name,100) || "Minha página", username:text(item.username,80), description:text(item.description,300),
-    initials:text(item.initials,4), avatarUrl:validUrl(item.avatarUrl), avatarMark:item.avatarMark==="tiles"?"tiles":"",
+    initials:text(item.initials,4), avatarUrl:validWebUrl(item.avatarUrl), avatarMark:item.avatarMark==="tiles"?"tiles":"",
     accent:/^#[0-9a-f]{6}$/i.test(item.accent||"")?item.accent:"#d8a96b",
     theme:item.theme==="dark"?"dark":"light", background:text(item.background,30), textColor:text(item.textColor,30),
     links, socials, footer:text(item.footer,120), products:cleanProducts(item.products||[])
@@ -54,7 +54,7 @@ function cleanProducts(input) {
   if (!Array.isArray(input) || input.length > 500) throw new Error("Use uma lista válida com até 500 produtos.");
   const seen=new Set();
   return input.map(item=>{
-    const id=text(item?.id,80), name=text(item?.name,120), affiliateUrl=validUrl(item?.affiliateUrl);
+    const id=text(item?.id,80), name=text(item?.name,120), affiliateUrl=validWebUrl(item?.affiliateUrl);
     if (!/^[a-z0-9-]{1,80}$/.test(id) || seen.has(id)) throw new Error("Identificador de produto inválido ou duplicado.");
     if(!name||!affiliateUrl) throw new Error("Todo produto precisa de nome e link de afiliado http/https válido.");
     seen.add(id);
