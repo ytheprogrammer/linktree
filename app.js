@@ -8,7 +8,7 @@ const slug = query.get("p") || (pathSlug && pathSlug !== "index.html" ? pathSlug
 
 const ICONS = new Set([
   "house","shopping-bag","shopping-cart","store","package","tag","ticket","heart","star",
-  "sparkles","camera","music-2","message-circle","send","mail","phone","globe","map-pin",
+  "sparkles","sun","moon","camera","music-2","message-circle","send","mail","phone","globe","map-pin",
   "link","calendar","clock","truck","gift","external-link","arrow-up-right","badge-percent",
   "credit-card","headphones","book-open","coffee","shirt","lamp","sofa","chef-hat","leaf",
   "check-circle","play-circle","file-text","users","handshake"
