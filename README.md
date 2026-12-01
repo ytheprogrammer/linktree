@@ -41,3 +41,6 @@ O projeto é estático e usa HTML, CSS e JavaScript ES Modules. O backend usa Ne
 4. Para cadastrar achadinhos, use a seção **Catálogo de produtos**.
 5. Clique em **Salvar alterações** e depois em **Visualizar**.
 \n\n## Identidade visual por página\nCada Linktree pode ter cor de destaque própria e fundo configurável: cor sólida ou degradê de duas cores, com direção horizontal, vertical ou diagonal. As opções são editadas na seção **Informações da página** e salvas junto com o perfil. O cabeçalho público não exibe a marca Linka; permanece apenas o controle de tema.\n
+
+## Favicon automático por perfil
+Cada página usa a foto de perfil cadastrada como favicon do navegador e como ícone de atalho (`apple-touch-icon`). Quando não há foto, o frontend gera um favicon SVG com as iniciais e a cor de destaque daquela página. Ao trocar a foto no painel e salvar, a próxima visita atualiza o ícone da página.
