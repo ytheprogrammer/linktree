@@ -29,7 +29,7 @@ function validToken(token, secret) {
   if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) return false;
   try { return JSON.parse(Buffer.from(payload, "base64url").toString()).exp > Date.now(); } catch { return false; }
 }
-const ICONS = new Set(["house","shopping-bag","shopping-cart","store","package","tag","ticket","heart","star","sparkles","instagram","youtube","music-2","message-circle","send","mail","phone","globe","map-pin","link","calendar","clock","truck","gift","camera","external-link","arrow-up-right","badge-percent","credit-card","headphones","book-open","coffee","shirt","lamp","sofa","chef-hat","leaf","check-circle","plus","play-circle","file-text","users","handshake"]);
+const ICONS = new Set(["house","shopping-bag","shopping-cart","store","package","tag","ticket","heart","star","sparkles","instagram","youtube","music-2","message-circle","send","mail","phone","globe","map-pin","link","calendar","clock","truck","gift","camera","external-link","arrow-up-right","badge-percent","credit-card","headphones","book-open","coffee","shirt","lamp","sofa","chef-hat","leaf","check-circle","plus","play-circle","file-text","users","handshake","panel-top","log-out","copy","trash-2","save","eye","grip-vertical","chevron-up","chevron-down","x"]);
 function cleanLinks(input) {
   if (!Array.isArray(input) || input.length > 40) throw new Error("Cada página pode ter até 40 botões.");
   return input.map((item,i) => {
