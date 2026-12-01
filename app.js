@@ -6,7 +6,7 @@ const slug=query.get("p")||(pathSlug&&pathSlug!=="index.html"?pathSlug:"paracasa
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'":"&#39;"}[c]));
 const ICONS=new Set(["house","shopping-bag","shopping-cart","store","package","tag","ticket","heart","star","sparkles","instagram","youtube","music-2","message-circle","send","mail","phone","globe","map-pin","link","calendar","clock","truck","gift","camera","external-link","arrow-up-right","badge-percent","credit-card","headphones","book-open","coffee","shirt","lamp","sofa","chef-hat","leaf","check-circle","play-circle","file-text","users","handshake"]);
 const icon=name=>ICONS.has(name)?name:"external-link";
-function safeUrl(value){if(!value)return null;if(String(value).startsWith("#"))return /^#[a-z0-9_-]+$/i.test(value)?value:null;try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:null}catch{return null}}
+function safeUrl(value){if(!value)return null;if(String(value).startsWith("#"))return /^#[a-z0-9_-]+$/i.test(value)?value:null;try{const u=new URL(value);return ["http:","https:","mailto:","tel:"].includes(u.protocol)?u.href:null}catch{return null}}
 function applyTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem("linka-theme",theme);const b=document.querySelector("#theme-toggle");if(b){b.innerHTML=theme==="dark"?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>';b.setAttribute("aria-label",theme==="dark"?"Ativar modo claro":"Ativar modo escuro");window.lucide?.createIcons?.()}}
 function notFound(){app.innerHTML='<section class="not-found"><div class="brand-mark">L</div><h1>Essa página ainda não existe</h1><p>Confira o endereço ou volte para conhecer nosso serviço.</p><a class="button primary" href="/">Conhecer o Linka</a></section>'}
 function render(data,products=[]){
@@ -16,7 +16,7 @@ function render(data,products=[]){
   document.documentElement.dataset.theme=theme;
   const links=(data.links||[]).filter(l=>l.enabled!==false).map((l,i)=>{
     const url=safeUrl(l.url);if(!url)return "";
-    const external=!url.startsWith("#");
+    const external=!url.startsWith("#")&&!/^(mailto:|tel:)/i.test(url);
     return `<a class="link-card ${["featured","outline","soft"].includes(l.style)?l.style:""} reveal" style="--delay:${i*65}ms" href="${esc(url)}" ${external?'target="_blank" rel="noopener noreferrer"':""}><span class="link-icon"><i data-lucide="${icon(l.icon)}"></i></span><span class="link-copy"><strong>${esc(l.label)}</strong>${l.note?`<small>${esc(l.note)}</small>`:""}</span><span class="link-arrow"><i data-lucide="arrow-up-right"></i></span></a>`;
   }).join("");
   const cards=products.map((p,i)=>{
