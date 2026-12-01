@@ -132,8 +132,38 @@ function createProductCard(product, index) {
   return card;
 }
 
+function setProfileFavicon(profile) {
+  const iconUrl = safeUrl(profile.avatarUrl);
+  const background = /^#[0-9a-f]{6}$/i.test(profile.accent || "") ? profile.accent : "#d8a96b";
+  const initials = String(profile.initials || profile.name || "L").trim().slice(0, 2).toUpperCase() || "L";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="${background}"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#29231b">${initials.replace(/[&<>"]/g, "")}</text></svg>`;
+  const fallback = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+
+  let favicon = document.querySelector('link[rel="icon"]');
+  if (!favicon) {
+    favicon = document.createElement("link");
+    favicon.rel = "icon";
+    document.head.appendChild(favicon);
+  }
+  favicon.type = iconUrl ? "" : "image/svg+xml";
+  favicon.href = iconUrl || fallback;
+  favicon.sizes = "any";
+
+  let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+  if (!appleIcon) {
+    appleIcon = document.createElement("link");
+    appleIcon.rel = "apple-touch-icon";
+    document.head.appendChild(appleIcon);
+  }
+  appleIcon.href = iconUrl || fallback;
+
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = background;
+}
+
 function render(profile, products) {
   document.title = profile.name || "Minha página";
+  setProfileFavicon(profile);
   const root = document.documentElement;
   root.style.setProperty("--accent", profile.accent || "#d8a96b");
   const validColor = value => /^#[0-9a-f]{6}$/i.test(value || "");
