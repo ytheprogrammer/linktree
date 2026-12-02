@@ -6,3 +6,15 @@
 .link-icon svg,.link-arrow svg,.theme-toggle svg,.socials svg,.product-cta svg,.product-image svg,.empty-products>svg,.avatar-spark svg{width:19px;height:19px;stroke-width:1.8}.link-card.featured{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));background:color-mix(in srgb,var(--accent) 8%,var(--surface))}.link-card.featured .link-icon{background:var(--accent);color:#29231b}.link-card.outline{background:transparent;border:1.5px solid color-mix(in srgb,var(--accent) 68%,var(--border))}.link-card.soft{background:var(--surface-soft);box-shadow:none}.avatar-image{width:100%;height:100%;object-fit:cover;border-radius:inherit;transform:rotate(4deg) scale(1.04)}.avatar:has(.avatar-image){overflow:hidden}.socials a{display:inline-flex;align-items:center;gap:7px}.socials svg{width:15px;height:15px}.product-image>svg{width:34px;height:34px;color:var(--accent);stroke-width:1.5}.empty-products>svg{width:30px;height:30px;color:var(--accent)}.product-cta svg{width:14px;height:14px}
 
 .product-price{display:inline-flex;align-items:center;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--accent) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 36%,var(--border));color:color-mix(in srgb,var(--accent) 78%,var(--page-text));font:800 14px Manrope,sans-serif;letter-spacing:-.025em;white-space:nowrap}
+
+/* Contrast-safe surfaces: page text can adapt to any background without bleaching cards. */
+:root{--surface-text:#26251f;--surface-muted:#77736b;--accent-contrast:#29231b}
+:root[data-theme="dark"]{--surface-text:#f5f2e9;--surface-muted:#b2b4a8}
+.link-card{color:var(--surface-text)}
+.link-copy small,.link-arrow{color:var(--surface-muted)}
+.link-icon{color:var(--accent)}
+.link-card.featured .link-icon{color:var(--accent-contrast)}
+.product-card{color:var(--surface-text)}
+.product-category,.product-info p{color:var(--surface-muted)}
+.product-price{background:color-mix(in srgb,var(--accent) 18%,var(--surface));border-color:color-mix(in srgb,var(--accent) 42%,var(--border));color:var(--surface-text)}
+.product-cta{color:var(--accent-contrast)}
