@@ -53,3 +53,7 @@ Cada página pode definir uma cor de texto própria (`textColor`), separada da c
 ### Personalização de texto e preços
 - Cada página tem `textColor` para a cor do texto, independente de `accent`, que é usada para botões, ícones e destaque visual dos preços.
 - O editor aceita preço digitado como `49,90`, `49.90`, `1.234,56` ou com prefixo `R$`; ele padroniza a exibição para `R$ 49,90`.
+
+
+## Legibilidade automática
+O padrão de texto é `textColorMode: "auto"`: o frontend estima a luminosidade da cor sólida ou do ponto médio do degradê e escolhe texto claro ou escuro. O administrador pode selecionar `custom` para definir manualmente `textColor`. Cartões de links e produtos usam tokens próprios de contraste conforme o tema claro/escuro, para que o texto continue legível mesmo quando o fundo da página for claro, escuro ou multicolorido.
