@@ -48,3 +48,8 @@ Cada página usa a foto de perfil cadastrada como favicon do navegador e como í
 
 ## Cores do texto e preços em reais
 Cada página pode definir uma cor de texto própria (`textColor`), separada da cor de destaque (`accent`), que também colore botões, ícones e o destaque dos preços. O painel aceita preços digitados como `49,90`, `49.90` ou `R$ 49,90` e normaliza o valor para o padrão brasileiro `R$ 49,90` no cadastro e na vitrine.
+
+
+### Personalização de texto e preços
+- Cada página tem `textColor` para a cor do texto, independente de `accent`, que é usada para botões, ícones e destaque visual dos preços.
+- O editor aceita preço digitado como `49,90`, `49.90`, `1.234,56` ou com prefixo `R$`; ele padroniza a exibição para `R$ 49,90`.
