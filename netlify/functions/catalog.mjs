@@ -47,7 +47,7 @@ function cleanProfile(slug, item) {
     name:text(item.name,100) || "Minha página", username:text(item.username,80), description:text(item.description,300),
     initials:text(item.initials,4), avatarUrl:validWebUrl(item.avatarUrl), avatarMark:item.avatarMark==="tiles"?"tiles":"",
     accent:/^#[0-9a-f]{6}$/i.test(item.accent||"")?item.accent:"#d8a96b",
-    theme:item.theme==="dark"?"dark":"light", textColor:/^#[0-9a-f]{6}$/i.test(item.textColor||"")?item.textColor:"", showProducts:item.showProducts!==false, backgroundMode:item.backgroundMode==="gradient"?"gradient":"solid", background:/^#[0-9a-f]{6}$/i.test(item.background||"")?item.background:"", background2:/^#[0-9a-f]{6}$/i.test(item.background2||"")?item.background2:"", gradientAngle:["90deg","135deg","180deg","225deg","270deg"].includes(item.gradientAngle)?item.gradientAngle:"135deg", textColor:text(item.textColor,30),
+    theme:item.theme==="dark"?"dark":"light", textColorMode:item.textColorMode==="custom"?"custom":"auto", textColor:/^#[0-9a-f]{6}$/i.test(item.textColor||"")?item.textColor:"", showProducts:item.showProducts!==false, backgroundMode:item.backgroundMode==="gradient"?"gradient":"solid", background:/^#[0-9a-f]{6}$/i.test(item.background||"")?item.background:"", background2:/^#[0-9a-f]{6}$/i.test(item.background2||"")?item.background2:"", gradientAngle:["90deg","135deg","180deg","225deg","270deg"].includes(item.gradientAngle)?item.gradientAngle:"135deg",
     links, socials, footer:text(item.footer,120), products:cleanProducts(item.products||[])
   };
 }
