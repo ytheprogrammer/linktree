@@ -14,6 +14,38 @@ const ICONS = new Set([
   "check-circle","play-circle","file-text","users","handshake"
 ]);
 
+let currentProfileForTheme = null;
+
+function colorLuminance(hex) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex || "")) return 1;
+  const channels = hex.slice(1).match(/.{2}/g).map(part => parseInt(part, 16) / 255);
+  const linear = channels.map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+
+function averageColor(first, second) {
+  const a = first.slice(1).match(/.{2}/g).map(value => parseInt(value, 16));
+  const b = second.slice(1).match(/.{2}/g).map(value => parseInt(value, 16));
+  return "#" + a.map((value, index) => Math.round((value + b[index]) / 2).toString(16).padStart(2, "0")).join("");
+}
+
+function applyPageContrast(profile) {
+  if (!profile) return;
+  const root = document.documentElement;
+  const valid = value => /^#[0-9a-f]{6}$/i.test(value || "");
+  const first = valid(profile.background) ? profile.background : (document.documentElement.dataset.theme === "dark" ? "#151713" : "#f8f5ef");
+  const second = profile.backgroundMode === "gradient" && valid(profile.background2) ? profile.background2 : first;
+  const sample = first === second ? first : averageColor(first, second);
+  const automaticText = colorLuminance(sample) > 0.42 ? "#25241f" : "#f7f5ee";
+  const customText = profile.textColorMode === "custom" && valid(profile.textColor);
+  const textColor = customText ? profile.textColor : automaticText;
+  const accent = valid(profile.accent) ? profile.accent : "#d8a96b";
+  const accentContrast = colorLuminance(accent) > 0.48 ? "#29231b" : "#ffffff";
+  root.style.setProperty("--page-text", textColor);
+  root.style.setProperty("--muted", `color-mix(in srgb, ${textColor} 68%, transparent)`);
+  root.style.setProperty("--accent-contrast", accentContrast);
+}
+
 function make(tag, className, text) {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -42,6 +74,7 @@ function addIcon(parent, name, className) {
 function applyTheme(theme) {
   const selected = theme === "dark" ? "dark" : "light";
   document.documentElement.dataset.theme = selected;
+  applyPageContrast(currentProfileForTheme);
   try { localStorage.setItem("linka-theme", selected); } catch (_) {}
   const button = document.querySelector("#theme-toggle");
   if (button) {
@@ -194,13 +227,7 @@ function render(profile, products) {
   setProfileFavicon(profile);
   const root = document.documentElement;
   root.style.setProperty("--accent", profile.accent || "#d8a96b");
-  if (/^#[0-9a-f]{6}$/i.test(profile.textColor || "")) {
-    root.style.setProperty("--page-text", profile.textColor);
-    root.style.setProperty("--muted", `color-mix(in srgb, ${profile.textColor} 66%, transparent)`);
-  } else {
-    root.style.removeProperty("--page-text");
-    root.style.removeProperty("--muted");
-  }
+  currentProfileForTheme = profile;
   const validColor = value => /^#[0-9a-f]{6}$/i.test(value || "");
   const background1 = validColor(profile.background) ? profile.background : "";
   const background2 = validColor(profile.background2) ? profile.background2 : "";
@@ -217,6 +244,7 @@ function render(profile, products) {
   try { savedTheme = localStorage.getItem("linka-theme") || ""; } catch (_) {}
   const theme = savedTheme || profile.theme || "light";
   document.documentElement.dataset.theme = theme;
+  applyPageContrast(profile);
 
   app.replaceChildren();
   const shell = make("div", "site-shell");
