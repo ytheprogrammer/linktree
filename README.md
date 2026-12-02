@@ -44,3 +44,7 @@ O projeto é estático e usa HTML, CSS e JavaScript ES Modules. O backend usa Ne
 
 ## Favicon automático por perfil
 Cada página usa a foto de perfil cadastrada como favicon do navegador e como ícone de atalho (`apple-touch-icon`). Quando não há foto, o frontend gera um favicon SVG com as iniciais e a cor de destaque daquela página. Ao trocar a foto no painel e salvar, a próxima visita atualiza o ícone da página.
+
+
+## Cores do texto e preços em reais
+Cada página pode definir uma cor de texto própria (`textColor`), separada da cor de destaque (`accent`), que também colore botões, ícones e o destaque dos preços. O painel aceita preços digitados como `49,90`, `49.90` ou `R$ 49,90` e normaliza o valor para o padrão brasileiro `R$ 49,90` no cadastro e na vitrine.
