@@ -47,9 +47,28 @@ function cleanProfile(slug, item) {
     name:text(item.name,100) || "Minha página", username:text(item.username,80), description:text(item.description,300),
     initials:text(item.initials,4), avatarUrl:validWebUrl(item.avatarUrl), avatarMark:item.avatarMark==="tiles"?"tiles":"",
     accent:/^#[0-9a-f]{6}$/i.test(item.accent||"")?item.accent:"#d8a96b",
-    theme:item.theme==="dark"?"dark":"light", showProducts:item.showProducts!==false, backgroundMode:item.backgroundMode==="gradient"?"gradient":"solid", background:/^#[0-9a-f]{6}$/i.test(item.background||"")?item.background:"", background2:/^#[0-9a-f]{6}$/i.test(item.background2||"")?item.background2:"", gradientAngle:["90deg","135deg","180deg","225deg","270deg"].includes(item.gradientAngle)?item.gradientAngle:"135deg", textColor:text(item.textColor,30),
+    theme:item.theme==="dark"?"dark":"light", textColor:/^#[0-9a-f]{6}$/i.test(item.textColor||"")?item.textColor:"", showProducts:item.showProducts!==false, backgroundMode:item.backgroundMode==="gradient"?"gradient":"solid", background:/^#[0-9a-f]{6}$/i.test(item.background||"")?item.background:"", background2:/^#[0-9a-f]{6}$/i.test(item.background2||"")?item.background2:"", gradientAngle:["90deg","135deg","180deg","225deg","270deg"].includes(item.gradientAngle)?item.gradientAngle:"135deg", textColor:text(item.textColor,30),
     links, socials, footer:text(item.footer,120), products:cleanProducts(item.products||[])
   };
+}
+function formatPrice(value){
+  if(value===null||value===undefined||value==="")return "";
+  let raw=String(value).trim().replace(/[^0-9,.-]/g,"");
+  if(!raw||!/[0-9]/.test(raw))return "";
+  const comma=raw.lastIndexOf(","),dot=raw.lastIndexOf(".");
+  let normalized=raw;
+  if(comma>=0&&dot>=0){
+    const decimal=comma>dot?",":".";
+    const grouping=decimal===","?/\./g:/,/g;
+    normalized=raw.replace(grouping,"").replace(decimal,".");
+  }else if(comma>=0){
+    normalized=raw.length-comma-1===3?raw.replace(/,/g,""):raw.replace(",",".");
+  }else if(dot>=0){
+    normalized=raw.length-dot-1===3?raw.replace(/\./g,""):raw;
+  }
+  const amount=Number(normalized);
+  if(!Number.isFinite(amount))return "";
+  return "R$ "+amount.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 }
 function cleanProducts(input) {
   if (!Array.isArray(input) || input.length > 500) throw new Error("Use uma lista válida com até 500 produtos.");
@@ -59,7 +78,7 @@ function cleanProducts(input) {
     if (!/^[a-z0-9-]{1,80}$/.test(id) || seen.has(id)) throw new Error("Identificador de produto inválido ou duplicado.");
     if(!name||!affiliateUrl) throw new Error("Todo produto precisa de nome e link de afiliado http/https válido.");
     seen.add(id);
-    return {id,name,price:text(item.price,40),category:text(item.category,50),description:text(item.description,240),image:validUrl(item.image),affiliateUrl};
+    return {id,name,price:formatPrice(item.price),category:text(item.category,50),description:text(item.description,240),image:validUrl(item.image),affiliateUrl};
   });
 }
 async function readData() {
