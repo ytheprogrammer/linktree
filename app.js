@@ -90,6 +90,34 @@ function createLinkCard(link, index) {
   return anchor;
 }
 
+function formatBrlPrice(value) {
+  if (value === null || value === undefined || value === "") return "";
+  let raw = String(value).trim().replace(/[^0-9,.-]/g, "");
+  if (!raw || !/[0-9]/.test(raw)) return "";
+  const comma = raw.lastIndexOf(",");
+  const dot = raw.lastIndexOf(".");
+  let normalized = raw;
+
+  if (comma >= 0 && dot >= 0) {
+    const decimal = comma > dot ? "," : ".";
+    const grouping = decimal === "," ? /\./g : /,/g;
+    normalized = raw.replace(grouping, "").replace(decimal, ".");
+  } else if (comma >= 0) {
+    const decimals = raw.length - comma - 1;
+    normalized = decimals === 3 ? raw.replace(/,/g, "") : raw.replace(",", ".");
+  } else if (dot >= 0) {
+    const decimals = raw.length - dot - 1;
+    normalized = decimals === 3 ? raw.replace(/\./g, "") : raw;
+  }
+
+  const amount = Number(normalized);
+  if (!Number.isFinite(amount)) return "";
+  return "R$ " + amount.toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
 function createProductCard(product, index) {
   const url = safeUrl(product.affiliateUrl);
   if (!url || !/^https?:/i.test(url)) return null;
@@ -119,7 +147,7 @@ function createProductCard(product, index) {
   if (product.description) info.append(make("p", "", product.description));
 
   const bottom = make("div", "product-bottom");
-  if (product.price) bottom.append(make("strong", "", product.price));
+  if (product.price) bottom.append(make("strong", "product-price", formatBrlPrice(product.price)));
   const cta = make("a", "product-cta", "Ver produto");
   cta.href = url;
   cta.target = "_blank";
@@ -166,6 +194,13 @@ function render(profile, products) {
   setProfileFavicon(profile);
   const root = document.documentElement;
   root.style.setProperty("--accent", profile.accent || "#d8a96b");
+  if (/^#[0-9a-f]{6}$/i.test(profile.textColor || "")) {
+    root.style.setProperty("--page-text", profile.textColor);
+    root.style.setProperty("--muted", `color-mix(in srgb, ${profile.textColor} 66%, transparent)`);
+  } else {
+    root.style.removeProperty("--page-text");
+    root.style.removeProperty("--muted");
+  }
   const validColor = value => /^#[0-9a-f]{6}$/i.test(value || "");
   const background1 = validColor(profile.background) ? profile.background : "";
   const background2 = validColor(profile.background2) ? profile.background2 : "";
